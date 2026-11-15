@@ -64,9 +64,34 @@ All graphs are generated automatically and saved in [`outputs/`](outputs/).
 
 ## 🛠️ How it works
 
-```
-Load data  ->  Clean  ->  Explore  ->  Split  ->  Encode  ->  Train  ->  Evaluate  ->  Interpret
- (CSV)      (dropna)    (2 graphs)   (80/20)   (one-hot)    (RF)    (3 graphs)   (importance)
+```mermaid
+flowchart TD
+    A([🐧 Start]) --> B[/"Load Palmer Penguins data<br/>CSV, cached as penguins.csv"/]
+    B --> C["Clean data<br/>drop rows with missing values<br/>344 → 333 rows"]
+    C --> D["Explore data<br/>① class distribution<br/>② feature relationships"]
+    D --> E["Split data<br/>80% train (266) · 20% test (67)<br/>stratified, random_state=42"]
+    E --> F
+
+    subgraph PIPE ["⚙️ scikit-learn Pipeline"]
+        direction TB
+        F["Preprocess<br/>one-hot encode island & sex<br/>numeric columns pass through"] --> G["Random Forest<br/>200 trees"]
+    end
+
+    G --> H["Predict species<br/>on the 20% test set"]
+    H --> I["Evaluate<br/>③ confusion matrix<br/>accuracy & classification report"]
+    H --> J["Interpret<br/>④ permutation importance<br/>⑤ actual vs predicted"]
+    I --> K([✅ Results: 100% test accuracy])
+    J --> K
+
+    classDef data fill:#e0f2fe,stroke:#0369a1,color:#0c4a6e;
+    classDef proc fill:#ecfdf5,stroke:#0f766e,color:#134e4a;
+    classDef model fill:#fef3c7,stroke:#b45309,color:#78350f;
+    classDef endn fill:#0f766e,stroke:#0f766e,color:#ffffff;
+    class B,C,D,E data;
+    class F proc;
+    class G model;
+    class H,I,J proc;
+    class A,K endn;
 ```
 
 1. **Load**: downloads the dataset once and caches it as `penguins.csv` (falls back to seaborn's copy if offline).
