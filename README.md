@@ -171,7 +171,7 @@ The code in this repository is released under the [MIT License](LICENSE).
 
 ## 👤 Author
 
-**Sir Skull**: B.Tech Computer Science student, B.K. Birla Institute of Engineering and Technology, Pilani.
+**Sir P.** : B.Tech Computer Science student, B.K. Birla Institute of Engineering and Technology, Pilani.
 
 GitHub: [@BERSERKER1706](https://github.com/BERSERKER1706)
 
